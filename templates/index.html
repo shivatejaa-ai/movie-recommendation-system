@@ -1,0 +1,111 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Recommendation System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="hero">
+
+    <div class="overlay">
+
+        <div class="container text-center">
+
+            <h1 class="display-1 fw-bold text-danger">
+                🎬 Movie Recommendation System
+            </h1>
+
+            <p class="lead mt-3">
+                Discover thousands of movies powered by Machine Learning
+            </p>
+
+            <form action="/recommend" method="POST">
+
+                <div class="row justify-content-center mt-5">
+
+                    <div class="col-lg-7">
+
+                        <input
+                            type="text"
+                            id="movie"
+                            name="movie"
+                            class="form-control search-box"
+                            placeholder="Search your favourite movie..."
+                            autocomplete="off"
+                            required>
+
+                        <div id="suggestions" class="list-group mt-2"></div>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-danger btn-lg mt-4">
+                    🔍 Recommend Movies
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const movieInput = document.getElementById("movie");
+const suggestions = document.getElementById("suggestions");
+
+movieInput.addEventListener("keyup", async () => {
+
+    const query = movieInput.value;
+
+    if (query.length < 2) {
+        suggestions.innerHTML = "";
+        return;
+    }
+
+    const response = await fetch(`/search?q=${encodeURIComponent(query)}`);
+
+    const movies = await response.json();
+
+    suggestions.innerHTML = "";
+
+    movies.forEach(movie => {
+
+        const item = document.createElement("button");
+
+        item.type = "button";
+        item.className = "list-group-item list-group-item-action";
+        item.innerText = movie;
+
+        item.onclick = () => {
+            movieInput.value = movie;
+            suggestions.innerHTML = "";
+        };
+
+        suggestions.appendChild(item);
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

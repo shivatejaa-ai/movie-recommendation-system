@@ -1,0 +1,123 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0d0d0d;
+    overflow-x:hidden;
+}
+
+
+
+.hero{
+    width:100%;
+    height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1920&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.overlay{
+    width:100%;
+    text-align:center;
+    color:white;
+}
+
+/* ---------- Heading ---------- */
+
+.display-1{
+    font-size:70px;
+    text-shadow:0 0 25px rgba(255,0,0,.8);
+}
+
+.lead{
+    color:#ddd;
+    font-size:24px;
+    margin-top:20px;
+}
+
+/* ---------- Search ---------- */
+
+.search-box{
+    height:65px;
+    border-radius:50px;
+    border:none;
+    padding:0 25px;
+    font-size:22px;
+    transition:.3s;
+    box-shadow:0 0 20px rgba(255,255,255,.15);
+}
+
+.search-box:focus{
+    outline:none;
+    transform:scale(1.02);
+    box-shadow:0 0 25px rgba(255,0,0,.7);
+}
+
+
+
+.btn-danger{
+    padding:15px 45px;
+    border-radius:40px;
+    font-size:20px;
+    transition:.3s;
+}
+
+.btn-danger:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(255,0,0,.4);
+}
+
+
+.card{
+    border:none;
+    background:#1b1b1b;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+.card img{
+    height:500px;
+    object-fit:cover;
+}
+
+.card-body{
+    color:white;
+}
+
+.card h4{
+    font-weight:bold;
+}
+
+.card p{
+    color:#d9d9d9;
+}
+
+
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#e50914;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111;
+}
